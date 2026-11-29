@@ -85,6 +85,23 @@ python src/simulator.py --teacher mock
 python -m unittest discover -s tests -v
 ```
 
+### 3. 안드로이드 모바일 앱 ("의도 분석기" APK)
+스마트폰에서 **3단계 자가 개선 순환(질문자 → 학생 → 교사)**을 직접 눈으로 확인하고 테스트할 수 있는 안드로이드 앱입니다 (`android-app/`).
+
+- **APK 다운로드 / 설치 파일**: [`releases/IntentAnalyzer-debug.apk`](releases/IntentAnalyzer-debug.apk)
+- **3단계 분리 아키텍처 (앱 내부 온디바이스 모델)**:
+  1. **질문자 모델 (`questioner_corpus.bin`, 1.61 MB)**: 36개 스마트폰 기능·41,118개 한국어 명령어 발화 생성 전담
+  2. **학생 모델 (`student_base.bin`, 384.1 KB → 동적 성장)**: `NEW` 6의도에서 시작해 판단 보류(ABSTAIN) 감지 및 새 의도 추가(`+64KB/의도`)·Row-SGD 학습·영구 저장(`grown_model.ikm2`)
+  3. **교사 모델 (`phone_teacher.bin` 9.0 MB + `phone_knowledge.json`, 36개 스마트폰 기능 마스터) + 실시간 LLM 전환기**:
+     - 오프라인 **내장 스마트폰 전문 교사** (볼륨·밝기·와이파이·블루투스·손전등·알람·타이머·카메라·스크린샷·배터리·비행기모드·방해금지·핫스팟·문자·날씨·음악·길찾기·번역·계산기·캘린더·녹음·스마트홈·뉴스·페이·교통·건강·설정·갤러리·공유·전원 등 36기능)
+     - 앱 상단 **`[교사 LLM 변경]`** 버튼으로 **PC 로컬 Ollama(`qwen2.5:1.5b` 등)** 또는 **Gemini/OpenAI 호환 클라우드 API**로 실시간 전환 가능
+
+```powershell
+# APK 직접 재빌드
+cd android-app
+.\gradlew.bat assembleDebug testDebugUnitTest
+```
+
 ---
 
 ## 실측 결과 요약 (Intel Core Ultra 5 226V · 16GB RAM · Ollama `qwen2.5:1.5b`)

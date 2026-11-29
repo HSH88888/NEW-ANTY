@@ -1,0 +1,9 @@
+{
+  "student_base_bytes": 393283,
+  "questioner_bytes": 1687340,
+  "questioner_utterances": 41118,
+  "teacher_weights_bytes": 9437526,
+  "teacher_knowledge_bytes": 131921,
+  "teacher_classes": 36,
+  "teacher_eval_acc": 0.7935
+}
