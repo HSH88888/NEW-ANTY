@@ -118,6 +118,13 @@ class TeacherAgent {
 
     fun totalPhoneFunctions(): Int = knowledgeMap.size
 
+    /** 36기능 전체 목록 (사용자 오답 수정 다이얼로그의 후보 목록). */
+    fun phoneFunctions(): List<PhoneFunctionKnowledge> = knowledgeMap.values.toList()
+
+    /** 라벨로 교사 지식(제목·설명·Android 액션·예문) 조회. 없으면 null. */
+    fun knowledgeFor(label: String): PhoneFunctionKnowledge? =
+        knowledgeMap[label.trim().uppercase().replace(" ", "_")]
+
     fun consult(
         utterance: String,
         studentKnownIntents: Map<String, String>,

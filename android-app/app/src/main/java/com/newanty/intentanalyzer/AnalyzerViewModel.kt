@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.newanty.intentanalyzer.engine.AbsorbReport
 import com.newanty.intentanalyzer.engine.GeneratedQuestion
 import com.newanty.intentanalyzer.engine.IntentInfo
+import com.newanty.intentanalyzer.engine.PhoneFunctionKnowledge
 import com.newanty.intentanalyzer.engine.QuestionerAgent
 import com.newanty.intentanalyzer.engine.SelfGrowingStudent
 import com.newanty.intentanalyzer.engine.StudentPrediction
@@ -76,6 +77,8 @@ data class AnalyzerUiState(
     val lastTeacherMs: Double = 0.0,
     val latestCycle: CycleLogEntry? = null,
     val intents: List<IntentInfo> = emptyList(),
+    val teacherFunctions: List<PhoneFunctionKnowledge> = emptyList(),
+    val correctionCount: Int = 0,
     val logs: List<CycleLogEntry> = emptyList(),
     val growthHistory: List<GrowthPoint> = emptyList(),
     val statusBanner: String = "자동 순환을 시작하거나 문장을 직접 입력해 보세요.",
@@ -135,6 +138,7 @@ class AnalyzerViewModel(application: Application) : AndroidViewModel(application
                         questionerUtterances = questioner.totalUtterances,
                         teacherModelBytes = teacher.teacherWeightsBytes + teacher.teacherKnowledgeBytes,
                         teacherFunctionCount = teacher.totalPhoneFunctions(),
+                        teacherFunctions = teacher.phoneFunctions(),
                         intents = student.getIntentList(),
                         growthHistory = listOf(initPoint),
                         statusBanner = "준비 완료! 3단계 자가 개선 순환을 시작해 보세요.",
@@ -239,6 +243,138 @@ class AnalyzerViewModel(application: Application) : AndroidViewModel(application
                     growthHistory = listOf(initPoint),
                     statusBanner = "학생 모델을 기본 6개 의도(384.1KB)로 초기화했습니다.",
                 )
+            }
+        }
+    }
+
+    /**
+     * 사용자 직접 교정(오답 수정).
+     * 학생이 잘못 판단한 발화를 사용자가 고른 정답 의도([targetLabel])로 즉시 Row-SGD 학습시키고,
+     * grown_model.ikm2에 영구 저장한 뒤 같은 발화를 재판별해 로그·최신 카드·의도 목록·성장 그래프에 반영한다.
+     *
+     * @param entryId 교정할 사이클 로그 id (latestCycle과 같은 id면 최신 카드도 갱신됨)
+     * @param utterance 교정할 발화(로그에 기록된 문장)
+     * @param targetLabel 정답 의도 라벨 (기존 의도 또는 새 라벨)
+     * @param newTitle 새 의도일 때 표시할 한국어 이름(비어 있으면 교사 지식/라벨 사용)
+     */
+    fun correctPrediction(
+        entryId: Int,
+        utterance: String,
+        targetLabel: String,
+        newTitle: String = "",
+    ) {
+        val raw = targetLabel.trim()
+        val sanitized = raw.uppercase()
+            .replace(Regex("[^A-Z0-9_]+"), "_")
+            .trim('_')
+        // 영문 라벨이면 SNAKE_CASE로, 한글 등은 입력 그대로 라벨로 사용
+        val clean = if (sanitized.isNotEmpty()) sanitized else raw.uppercase().replace(" ", "_")
+        val text = utterance.trim()
+        if (clean.isEmpty() || text.isEmpty()) return
+        if (_uiState.value.isBusyStep) return
+
+        val st0 = _uiState.value
+        val entry = st0.logs.firstOrNull { it.id == entryId }
+            ?: st0.latestCycle?.takeIf { it.id == entryId }
+            ?: return
+        val before = entry.studentBefore
+
+        stopAutoLoop()
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isBusyStep = true,
+                    statusBanner = "사용자 교정 학습 중: '${before.label}' → '$clean' …",
+                )
+            }
+            try {
+                val known = teacher.knowledgeFor(clean)
+                val title = newTitle.trim().ifBlank {
+                    known?.title?.takeIf { it.isNotBlank() }
+                        ?: student.titles[clean]?.takeIf { it.isNotBlank() }
+                        ?: clean
+                }
+                val description = known?.description?.takeIf { it.isNotBlank() }
+                    ?: student.descriptions[clean]?.takeIf { it.isNotBlank() }
+                    ?: "$title 의도 (사용자 교정)"
+                val androidAction = known?.androidAction?.takeIf { it.isNotBlank() }
+                    ?: student.androidActions[clean].orEmpty()
+                // 교사 36기능 예문이 있으면 함께 주입(없으면 해당 발화만)
+                val examples = (known?.examples ?: emptyList())
+                    .filter { it.isNotBlank() && it != text }
+                    .take(10)
+                val wasKnown = clean in student.labels
+
+                var report: AbsorbReport? = null
+                val predAfter = withContext(Dispatchers.Default) {
+                    report = student.absorbTeacherKnowledge(
+                        label = clean,
+                        seedText = text,
+                        syntheticExamples = examples,
+                        title = title,
+                        description = description,
+                        androidAction = androidAction,
+                        epochs = 28,
+                    )
+                    student.saveV2(grownFile)
+                    student.predict(text)
+                }
+                val rep = report
+
+                val advice = TeacherAdvice(
+                    action = if (wasKnown) "existing" else "new",
+                    label = clean,
+                    title = title,
+                    description = description,
+                    androidAction = androidAction.ifBlank { "Android.Action.$clean" },
+                    reason = "사용자 직접 교정: 학생의 '${before.label}' 판단을 '$clean($title)'으로 정정 · " +
+                        "해당 발화 + 교사 예문 ${rep?.examplesUsed ?: 1}문장 즉시 학습",
+                    syntheticExamples = listOf(text) + examples,
+                    confidence = 1.0f,
+                    latencyMs = 0.0,
+                    backendLabel = "사용자 직접 교정",
+                )
+
+                val corrected = entry.copy(
+                    teacherAdvice = advice,
+                    absorbReport = rep,
+                    studentAfter = predAfter,
+                    modelBytesAfter = student.modelBytesV1(),
+                    totalClassesAfter = student.classes,
+                )
+
+                _uiState.update { st ->
+                    val newTotal = st.totalSteps
+                    val selfPct = if (newTotal > 0) (st.studentSoloCount * 100f / newTotal) else 0f
+                    val point = GrowthPoint(
+                        step = newTotal,
+                        classes = student.classes,
+                        modelKb = student.modelBytesV1() / 1024f,
+                        selfSufficiencyPct = selfPct,
+                    )
+                    st.copy(
+                        isBusyStep = false,
+                        loopPhase = LoopPhase.VERIFIED,
+                        studentClasses = student.classes,
+                        studentBytesV1 = student.modelBytesV1(),
+                        intents = student.getIntentList(),
+                        logs = st.logs.map { if (it.id == entryId) corrected else it },
+                        latestCycle = if (st.latestCycle?.id == entryId) corrected else st.latestCycle,
+                        growthHistory = (st.growthHistory + point).takeLast(80),
+                        correctionCount = st.correctionCount + 1,
+                        statusBanner = "사용자 교정 완료: 기존 ${before.label} → $clean($title) · " +
+                            "재판별 결과 ${predAfter.label} (${"%.1f".format(predAfter.confidence * 100f)}%" +
+                            "${if (predAfter.abstained) ", 보류" else ""})",
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        isBusyStep = false,
+                        statusBanner = "교정 학습 오류: ${e.message}",
+                    )
+                }
             }
         }
     }
