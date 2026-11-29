@@ -1,0 +1,630 @@
+{
+  "live": {
+    "teacher": "ollama:qwen2.5:1.5b",
+    "initial_classes": 6,
+    "final_classes": 18,
+    "initial_bytes_v1": 393283,
+    "final_bytes_v1": 1179807,
+    "final_kb_v1": 1152.2,
+    "final_mb_v1": 1.125,
+    "final_bytes_v2": 1185430,
+    "size_projections": {
+      "current_ikm1_65k": {
+        "bytes": 1179807,
+        "kb": 1152.2,
+        "mb": 1.125,
+        "per_class_kb": 64.0
+      },
+      "compact_32k_buckets": {
+        "bytes": 589983,
+        "kb": 576.2,
+        "mb": 0.563,
+        "per_class_kb": 32.0
+      },
+      "shared_lowrank_d12": {
+        "bytes": 787031,
+        "kb": 768.6,
+        "mb": 0.751,
+        "per_class_kb": 0.0234
+      }
+    },
+    "initial_unseen_abstain_rate": 0.7857,
+    "round1_teacher_calls": 14,
+    "avg_teacher_latency_ms": 5827.6,
+    "round2_self_sufficiency_rate": 0.2857,
+    "round2_unseen_stream_acc": 0.5,
+    "base6_acc_before": 0.9912,
+    "base6_acc_after": 0.9447,
+    "base6_forgetting_delta": -0.0465,
+    "new_intents_holdout_acc": 0.6286,
+    "new_intents_holdout_total": 70,
+    "student_mean_latency_ms": 1.33,
+    "learned_label_map": {
+      "WEATHER": "WEATHER",
+      "MUSIC": "SONG",
+      "ALARM": "REMINDER",
+      "NAVIGATION": "ROUTE",
+      "TRANSLATE": "TRANSLATE",
+      "SMART_HOME": "LIGHT_OFF",
+      "MESSAGE": "SMS",
+      "NEWS": "NEWS",
+      "CALCULATE": "CALCULATE",
+      "CAMERA": "PHOTO",
+      "VOLUME": "LIGHT_VOLUME",
+      "SHOPPING": "ORDER",
+      "TRANSPORT": "ROUTE",
+      "HEALTH": "ROUTE"
+    },
+    "per_new_intent": {
+      "WEATHER": {
+        "learned_label": "WEATHER",
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1.0
+      },
+      "MUSIC": {
+        "learned_label": "SONG",
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4
+      },
+      "ALARM": {
+        "learned_label": "REMINDER",
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "NAVIGATION": {
+        "learned_label": "ROUTE",
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4
+      },
+      "TRANSLATE": {
+        "learned_label": "TRANSLATE",
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1.0
+      },
+      "SMART_HOME": {
+        "learned_label": "LIGHT_OFF",
+        "correct": 1,
+        "total": 5,
+        "accuracy": 0.2
+      },
+      "MESSAGE": {
+        "learned_label": "SMS",
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "NEWS": {
+        "learned_label": "NEWS",
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "CALCULATE": {
+        "learned_label": "CALCULATE",
+        "correct": 4,
+        "total": 5,
+        "accuracy": 0.8
+      },
+      "CAMERA": {
+        "learned_label": "PHOTO",
+        "correct": 3,
+        "total": 5,
+        "accuracy": 0.6
+      },
+      "VOLUME": {
+        "learned_label": "LIGHT_VOLUME",
+        "correct": 0,
+        "total": 5,
+        "accuracy": 0.0
+      },
+      "SHOPPING": {
+        "learned_label": "ORDER",
+        "correct": 3,
+        "total": 5,
+        "accuracy": 0.6
+      },
+      "TRANSPORT": {
+        "learned_label": "ROUTE",
+        "correct": 5,
+        "total": 5,
+        "accuracy": 1.0
+      },
+      "HEALTH": {
+        "learned_label": "ROUTE",
+        "correct": 2,
+        "total": 5,
+        "accuracy": 0.4
+      }
+    },
+    "milestones": [
+      {
+        "step": 0,
+        "event": "BASE_6_INTENTS",
+        "classes": 6,
+        "model_bytes_v1": 393283,
+        "model_kb": 384.1,
+        "model_mb": 0.375,
+        "base6_acc": 0.9912,
+        "new_holdout_acc": 0.0,
+        "teacher_calls": 0
+      },
+      {
+        "step": 2,
+        "event": "LEARNED_MUSIC",
+        "classes": 8,
+        "model_bytes_v1": 524368,
+        "model_kb": 512.1,
+        "model_mb": 0.5,
+        "base6_acc": 0.985,
+        "new_holdout_acc": 0.7,
+        "new_holdout_abstain": 0.2,
+        "mean_latency_ms": 0.7829,
+        "teacher_calls": 2
+      },
+      {
+        "step": 4,
+        "event": "LEARNED_NAVIGATION",
+        "classes": 10,
+        "model_bytes_v1": 655455,
+        "model_kb": 640.1,
+        "model_mb": 0.625,
+        "base6_acc": 0.9695,
+        "new_holdout_acc": 0.7,
+        "new_holdout_abstain": 0.25,
+        "mean_latency_ms": 0.6803,
+        "teacher_calls": 4
+      },
+      {
+        "step": 6,
+        "event": "LEARNED_SMART_HOME",
+        "classes": 12,
+        "model_bytes_v1": 786547,
+        "model_kb": 768.1,
+        "model_mb": 0.75,
+        "base6_acc": 0.9649,
+        "new_holdout_acc": 0.6667,
+        "new_holdout_abstain": 0.3333,
+        "mean_latency_ms": 0.7562,
+        "teacher_calls": 6
+      },
+      {
+        "step": 8,
+        "event": "LEARNED_NEWS",
+        "classes": 14,
+        "model_bytes_v1": 917628,
+        "model_kb": 896.1,
+        "model_mb": 0.875,
+        "base6_acc": 0.9452,
+        "new_holdout_acc": 0.7,
+        "new_holdout_abstain": 0.3,
+        "mean_latency_ms": 0.9463,
+        "teacher_calls": 8
+      },
+      {
+        "step": 10,
+        "event": "LEARNED_CAMERA",
+        "classes": 16,
+        "model_bytes_v1": 1048716,
+        "model_kb": 1024.1,
+        "model_mb": 1.0,
+        "base6_acc": 0.9447,
+        "new_holdout_acc": 0.68,
+        "new_holdout_abstain": 0.28,
+        "mean_latency_ms": 0.9419,
+        "teacher_calls": 10
+      },
+      {
+        "step": 12,
+        "event": "LEARNED_SHOPPING",
+        "classes": 18,
+        "model_bytes_v1": 1179807,
+        "model_kb": 1152.2,
+        "model_mb": 1.125,
+        "base6_acc": 0.9432,
+        "new_holdout_acc": 0.6167,
+        "new_holdout_abstain": 0.35,
+        "mean_latency_ms": 1.1901,
+        "teacher_calls": 12
+      },
+      {
+        "step": 14,
+        "event": "LEARNED_HEALTH",
+        "classes": 18,
+        "model_bytes_v1": 1179807,
+        "model_kb": 1152.2,
+        "model_mb": 1.125,
+        "base6_acc": 0.9447,
+        "new_holdout_acc": 0.6286,
+        "new_holdout_abstain": 0.3714,
+        "mean_latency_ms": 1.1241,
+        "teacher_calls": 14
+      }
+    ],
+    "interactions": [
+      {
+        "round": 1,
+        "utterance": "오늘 서울 날씨 어때",
+        "gt_domain": "WEATHER",
+        "student_pred": "SEARCH",
+        "student_conf": 1.0,
+        "student_margin": 1.2476,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(1.25 < 1.65)",
+          "최고 로짓 약함(1.86 < 2.00)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "WEATHER",
+        "teacher_desc": "서울의 날씨와 기온을 확인",
+        "teacher_examples": 8,
+        "teacher_latency_ms": 13024.6,
+        "created_new_class": true,
+        "consolidated_accepted": true,
+        "classes_after": 7,
+        "model_kb_after": 448.1
+      },
+      {
+        "round": 1,
+        "utterance": "잔잔한 재즈 음악 틀어줘",
+        "gt_domain": "MUSIC",
+        "student_pred": "OPEN_APP",
+        "student_conf": 1.0,
+        "student_margin": 0.9774,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(0.98 < 1.65)",
+          "최고 로짓 약함(1.50 < 2.00)",
+          "학습 특징 비율 낮음(16.1% < 24%)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "SONG",
+        "teacher_desc": "재즈 음악 틀어",
+        "teacher_examples": 8,
+        "teacher_latency_ms": 6017.2,
+        "created_new_class": true,
+        "consolidated_accepted": true,
+        "classes_after": 8,
+        "model_kb_after": 512.1
+      },
+      {
+        "round": 1,
+        "utterance": "내일 아침 7시에 알람 맞춰줘",
+        "gt_domain": "ALARM",
+        "student_pred": "TODO_ADD",
+        "student_conf": 1.0,
+        "student_margin": 1.3429,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(1.34 < 1.65)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "REMINDER",
+        "teacher_desc": "알람 설정",
+        "teacher_examples": 4,
+        "teacher_latency_ms": 6971.9,
+        "created_new_class": true,
+        "consolidated_accepted": true,
+        "classes_after": 9,
+        "model_kb_after": 576.1
+      },
+      {
+        "round": 1,
+        "utterance": "강남역 가는 길 안내해줘",
+        "gt_domain": "NAVIGATION",
+        "student_pred": "TODO_CMD",
+        "student_conf": 1.0,
+        "student_margin": 1.2317,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(1.23 < 1.65)",
+          "최고 로짓 약함(1.74 < 2.00)",
+          "학습 특징 비율 낮음(18.2% < 24%)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "ROUTE",
+        "teacher_desc": "길 안내",
+        "teacher_examples": 8,
+        "teacher_latency_ms": 6290.7,
+        "created_new_class": true,
+        "consolidated_accepted": true,
+        "classes_after": 10,
+        "model_kb_after": 640.1
+      },
+      {
+        "round": 1,
+        "utterance": "이 문장 영어로 번역해줘",
+        "gt_domain": "TRANSLATE",
+        "student_pred": "TODO_CMD",
+        "student_conf": 0.9963,
+        "student_margin": 0.3496,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(0.35 < 1.65)",
+          "최고 로짓 약함(1.18 < 2.00)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "TRANSLATE",
+        "teacher_desc": "영어로 번역",
+        "teacher_examples": 6,
+        "teacher_latency_ms": 7043.5,
+        "created_new_class": true,
+        "consolidated_accepted": true,
+        "classes_after": 11,
+        "model_kb_after": 704.1
+      },
+      {
+        "round": 1,
+        "utterance": "거실 불 꺼줘",
+        "gt_domain": "SMART_HOME",
+        "student_pred": "TODO_CMD",
+        "student_conf": 0.9921,
+        "student_margin": 0.302,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(0.30 < 1.65)",
+          "최고 로짓 약함(1.03 < 2.00)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "LIGHT_OFF",
+        "teacher_desc": "거실 불 꺼",
+        "teacher_examples": 8,
+        "teacher_latency_ms": 4887.9,
+        "created_new_class": true,
+        "consolidated_accepted": true,
+        "classes_after": 12,
+        "model_kb_after": 768.1
+      },
+      {
+        "round": 1,
+        "utterance": "엄마한테 도착했다고 문자 보내줘",
+        "gt_domain": "MESSAGE",
+        "student_pred": "CALL",
+        "student_conf": 1.0,
+        "student_margin": 2.1694,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "학습 특징 비율 낮음(15.7% < 24%)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "SMS",
+        "teacher_desc": "사람에게 문자 메시지를 보내는 것",
+        "teacher_examples": 7,
+        "teacher_latency_ms": 5700.5,
+        "created_new_class": true,
+        "consolidated_accepted": true,
+        "classes_after": 13,
+        "model_kb_after": 832.1
+      },
+      {
+        "round": 1,
+        "utterance": "오늘 주요 뉴스 들려줘",
+        "gt_domain": "NEWS",
+        "student_pred": "WEATHER",
+        "student_conf": 1.0,
+        "student_margin": 2.2011,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "학습 특징 비율 낮음(23.8% < 24%)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "NEWS",
+        "teacher_desc": "현재 주요 뉴스 정보 제공",
+        "teacher_examples": 7,
+        "teacher_latency_ms": 5507.7,
+        "created_new_class": true,
+        "consolidated_accepted": false,
+        "classes_after": 14,
+        "model_kb_after": 896.1
+      },
+      {
+        "round": 1,
+        "utterance": "35000원 나누기 4 계산해줘",
+        "gt_domain": "CALCULATE",
+        "student_pred": "TODO_ADD",
+        "student_conf": 0.7344,
+        "student_margin": 0.0636,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "확신도 낮음(73.4% < 80%)",
+          "1·2위 점수차 부족(0.06 < 1.65)",
+          "최고 로짓 약함(0.48 < 2.00)",
+          "학습 특징 비율 낮음(8.7% < 24%)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "CALCULATE",
+        "teacher_desc": "계산",
+        "teacher_examples": 4,
+        "teacher_latency_ms": 4275.1,
+        "created_new_class": true,
+        "consolidated_accepted": false,
+        "classes_after": 15,
+        "model_kb_after": 960.1
+      },
+      {
+        "round": 1,
+        "utterance": "셀카 한 장 찍어줘",
+        "gt_domain": "CAMERA",
+        "student_pred": "MEMO",
+        "student_conf": 1.0,
+        "student_margin": 0.9138,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(0.91 < 1.65)",
+          "최고 로짓 약함(1.54 < 2.00)",
+          "학습 특징 비율 낮음(22.8% < 24%)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "PHOTO",
+        "teacher_desc": "셀카 찍기",
+        "teacher_examples": 8,
+        "teacher_latency_ms": 4525.3,
+        "created_new_class": true,
+        "consolidated_accepted": false,
+        "classes_after": 16,
+        "model_kb_after": 1024.1
+      },
+      {
+        "round": 1,
+        "utterance": "소리 좀 크게 올려줘",
+        "gt_domain": "VOLUME",
+        "student_pred": "TODO_CMD",
+        "student_conf": 0.9999,
+        "student_margin": 0.6039,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(0.60 < 1.65)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "LIGHT_VOLUME",
+        "teacher_desc": "소리 크기 조절",
+        "teacher_examples": 6,
+        "teacher_latency_ms": 3770.7,
+        "created_new_class": true,
+        "consolidated_accepted": false,
+        "classes_after": 17,
+        "model_kb_after": 1088.1
+      },
+      {
+        "round": 1,
+        "utterance": "생수 한 박스 재주문해줘",
+        "gt_domain": "SHOPPING",
+        "student_pred": "SONG",
+        "student_conf": 1.0,
+        "student_margin": 1.1761,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(1.18 < 1.65)",
+          "최고 로짓 약함(1.72 < 2.00)",
+          "학습 특징 비율 낮음(16.1% < 24%)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "new",
+        "teacher_label": "ORDER",
+        "teacher_desc": "생수를 주문하기",
+        "teacher_examples": 6,
+        "teacher_latency_ms": 3801.4,
+        "created_new_class": true,
+        "consolidated_accepted": false,
+        "classes_after": 18,
+        "model_kb_after": 1152.2
+      },
+      {
+        "round": 1,
+        "utterance": "집 앞 정류장 버스 언제 와",
+        "gt_domain": "TRANSPORT",
+        "student_pred": "NEWS",
+        "student_conf": 1.0,
+        "student_margin": 1.184,
+        "student_abstained": true,
+        "abstain_reasons": [
+          "1·2위 점수차 부족(1.18 < 1.65)",
+          "최고 로짓 약함(1.67 < 2.00)",
+          "학습 특징 비율 낮음(14.2% < 24%)"
+        ],
+        "teacher_called": true,
+        "teacher_action": "existing",
+        "teacher_label": "ROUTE",
+        "teacher_desc": "버스 탑승 안내",
+        "teacher_examples": 5,
+        "teacher_latency_ms": 4721.3,
+        "created_new_class": false,
+        "consolidated_accepted": false,
+        "classes_after": 18,
+        "model_kb_after": 1152.2
+      },
+      {
+        "round": 1,
+        "utterance": "오늘 몇 걸음 걸었는지 알려줘",
+        "gt_domain": "HEALTH",
+        "student_pred": "WEATHER",
+        "student_conf": 1.0,
+        "student_margin": 3.2183,
+        "student_abstained": false,
+        "abstain_reasons": [],
+        "teacher_called": true,
+        "teacher_action": "existing",
+        "teacher_label": "ROUTE",
+        "teacher_desc": "길 안내",
+        "teacher_examples": 3,
+        "teacher_latency_ms": 5048.6,
+        "created_new_class": false,
+        "consolidated_accepted": false,
+        "classes_after": 18,
+        "model_kb_after": 1152.2
+      }
+    ]
+  },
+  "stress": [
+    {
+      "total_classes": 10,
+      "model_bytes_v1": 655458,
+      "model_kb": 640.1,
+      "model_mb": 0.625,
+      "compact_32k_mb": 0.313,
+      "lowrank_d12_mb": 0.75,
+      "base6_acc": 0.9747,
+      "new_holdout_acc": 0.75,
+      "mean_latency_ms": 0.8786
+    },
+    {
+      "total_classes": 16,
+      "model_bytes_v1": 1048725,
+      "model_kb": 1024.1,
+      "model_mb": 1.0,
+      "compact_32k_mb": 0.5,
+      "lowrank_d12_mb": 0.751,
+      "base6_acc": 0.9592,
+      "new_holdout_acc": 0.76,
+      "mean_latency_ms": 1.1291
+    },
+    {
+      "total_classes": 20,
+      "model_bytes_v1": 1310902,
+      "model_kb": 1280.2,
+      "model_mb": 1.25,
+      "compact_32k_mb": 0.625,
+      "lowrank_d12_mb": 0.751,
+      "base6_acc": 0.9587,
+      "new_holdout_acc": 0.7143,
+      "mean_latency_ms": 1.1895
+    },
+    {
+      "total_classes": 32,
+      "model_bytes_v1": 2097432,
+      "model_kb": 2048.3,
+      "model_mb": 2.0,
+      "compact_32k_mb": 1.0,
+      "lowrank_d12_mb": 0.751,
+      "base6_acc": 0.9401,
+      "new_holdout_acc": 0.6525,
+      "mean_latency_ms": 1.5093
+    },
+    {
+      "total_classes": 50,
+      "model_bytes_v1": 3277202,
+      "model_kb": 3200.4,
+      "model_mb": 3.125,
+      "compact_32k_mb": 1.563,
+      "lowrank_d12_mb": 0.752,
+      "base6_acc": 0.9075,
+      "new_holdout_acc": 0.7053,
+      "mean_latency_ms": 2.4515
+    }
+  ]
+}
